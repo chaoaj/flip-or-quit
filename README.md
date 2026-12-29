@@ -1,6 +1,6 @@
 # Flip or Quit
 
-Version 1.0.0
+Version 1.0.1
 
 A memory card game with a push-your-luck twist, played against the computer. Made with p5.js.
 
@@ -63,4 +63,7 @@ Designed to WCAG 2.1 AA:
 
 ## Releases
 
+For each release, update the version here, on the title page, and in the three `?v=` links in `index.html`.
+
+- **1.0.1** (December 29, 2026): fixed a second, blank grid of cards that appeared when the browser had an old copy of `style.css` saved.
 - **1.0.0** (December 29, 2026): first release, with Easy, Medium and Hard computer players.
