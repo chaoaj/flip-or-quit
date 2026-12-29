@@ -3,8 +3,9 @@
 
 // Same colors as style.css
 const COLORS = {
-  table: "#ffce3a",
-  tableLight: "#ffe79a",
+  emptySpot: "#08351f", // where a card used to be
+  panel: "#fff1c2",
+  accent: "#ffce3a",
   ink: "#1a1b41",
   red: "#b3121d",
   card: "#ffffff",
@@ -112,7 +113,7 @@ function drawMeter() {
   noStroke();
   fill(COLORS.card);
   rect(x, y, limitX - x, h);
-  fill(COLORS.tableLight);
+  fill(COLORS.panel);
   rect(limitX, y, end - limitX, h);
   stroke(COLORS.ink);
   strokeWeight(2);
@@ -147,9 +148,10 @@ function drawMeter() {
 
   // Outline and the 20 line
   noFill();
-  stroke(COLORS.ink);
+  stroke(COLORS.card);
   strokeWeight(2);
   rect(x, y, w, h, 4);
+  stroke(COLORS.ink);
   strokeWeight(4);
   line(limitX, y, limitX, y + h);
 
@@ -157,7 +159,7 @@ function drawMeter() {
     noStroke();
     fill(COLORS.ink);
     rect(limitX, y, end - limitX, h);
-    fill(COLORS.table);
+    fill(COLORS.accent);
     text("BUST", (limitX + end) / 2, y + h / 2 + 1);
   } else if (left < limitX) {
     noStroke();
@@ -174,7 +176,7 @@ function drawTableCard(card, view, i) {
   if (view.gone > 0) {
     // An empty spot where a card used to be
     noStroke();
-    fill(COLORS.tableLight);
+    fill(COLORS.emptySpot);
     rect(x, y, cardW, cardH, 8);
   }
   if (view.gone === 1) return;
@@ -193,15 +195,16 @@ function drawTableCard(card, view, i) {
 
 // Both card drawings are centered on (0, 0).
 function drawBack(w, h) {
-  stroke(COLORS.ink);
-  strokeWeight(2);
+  stroke(COLORS.card); // the white edge makes blue stand out on green
+  strokeWeight(3);
   fill(COLORS.players[YOU]);
   rect(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, 8);
   noFill();
-  stroke(COLORS.card);
+  stroke(COLORS.accent);
+  strokeWeight(1.5);
   rect(-w / 2 + 6, -h / 2 + 6, w - 12, h - 12, 4);
   noStroke();
-  fill(COLORS.table);
+  fill(COLORS.accent);
   textAlign(CENTER, CENTER);
   textSize(min(w, h) * 0.45);
   text("?", 0, h * 0.02);
@@ -287,7 +290,7 @@ function drawFinalPiles() {
     const pile = game.piles[player];
     const top = player * halfH;
     noStroke();
-    fill(COLORS.players[player]);
+    fill(COLORS.card);
     textAlign(LEFT, TOP);
     textSize(22);
     text(`${name}: ${countCards(pile.length)}`, 2, top + 4);

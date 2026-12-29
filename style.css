@@ -1,11 +1,12 @@
 /* Color pairs are chosen to meet WCAG 2.1 AA.
    The same colors are used for the canvas in sketch.js (COLORS). */
 :root {
-  --table: #ffce3a;
-  --table-light: #ffe79a;
-  --ink: #1a1b41;      /* 11.1:1 on table, 16.4:1 on white */
-  --you: #1f3fa8;      /* 6.1:1 on table, 9.0:1 on white */
-  --computer: #9b1455; /* 5.4:1 on table, 8.0:1 on white */
+  --table: #0b4a2f;    /* dark green; white text on it is 10.3:1 */
+  --panel: #fff1c2;
+  --accent: #ffce3a;   /* 7.0:1 on table */
+  --ink: #1a1b41;      /* 14.6:1 on panel, 11.1:1 on accent */
+  --you: #1f3fa8;      /* 8.0:1 on panel, 9.0:1 on white */
+  --computer: #9b1455; /* 7.1:1 on panel, 8.0:1 on white */
   --card: #ffffff;
   --gap: 0.6rem;
 }
@@ -19,7 +20,7 @@ html, body {
 
 body {
   background: var(--table);
-  color: var(--ink);
+  color: #fff;
   font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.4;
@@ -51,20 +52,19 @@ button {
   touch-action: manipulation;
 }
 
-button:hover { background: var(--table-light); }
+button:hover { background: var(--panel); }
 
 button.primary {
-  background: var(--ink);
-  color: #fff;
+  background: var(--accent);
   font-size: 1.15rem;
 }
 
-button.primary:hover { background: var(--you); }
+button.primary:hover { background: #fff; }
 
 button.primary[aria-disabled="true"] {
   background: var(--table);
-  color: var(--ink);
-  border-style: dashed;
+  color: #fff;
+  border: 2px dashed #fff;
   cursor: default;
 }
 
@@ -108,7 +108,7 @@ button.primary[aria-disabled="true"] {
   line-height: 1;
 }
 
-.title-word.back b { background: var(--you); color: #fff; }
+.title-word.back b { border-color: #fff; background: var(--you); color: #fff; }
 .title-or { font-size: clamp(1rem, 4.5vw, 1.4rem); }
 
 .intro {
@@ -139,7 +139,8 @@ legend {
   padding: 0.7rem 0.8rem;
   border: 2px solid var(--ink);
   border-radius: 10px;
-  background: var(--table-light);
+  background: var(--panel);
+  color: var(--ink);
   cursor: pointer;
 }
 
@@ -212,7 +213,8 @@ legend {
   padding: 0.3rem 0.6rem;
   border: 2px solid transparent;
   border-radius: 10px;
-  background: var(--table-light);
+  background: var(--panel);
+  color: var(--ink);
 }
 
 .score.you { color: var(--you); }
@@ -246,7 +248,14 @@ legend {
 }
 
 #card-buttons button[aria-disabled="true"] { cursor: default; }
-#card-buttons button:focus-visible { z-index: 1; }
+/* Yellow here, because every card already has a white edge. */
+#card-buttons button:focus-visible {
+  z-index: 1;
+  outline: 4px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
 
 #action { min-height: 52px; }
 
