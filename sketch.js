@@ -595,6 +595,23 @@ function showScreen(name) {
   window.scrollTo(0, 0);
 }
 
+// Close a popup when someone clicks or taps outside it. The press has to start
+// outside too, so selecting text and letting go past the edge doesn't close it.
+function closeOnClickOutside(popup) {
+  const isOutside = (event) => {
+    const box = popup.getBoundingClientRect();
+    return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+  };
+  let startedOutside = false;
+  popup.addEventListener("pointerdown", (event) => {
+    startedOutside = isOutside(event);
+  });
+  popup.addEventListener("click", (event) => {
+    // Only a click on the popup itself or its backdrop, not on its buttons
+    if (event.target === popup && startedOutside && isOutside(event)) popup.close();
+  });
+}
+
 function connectControls() {
   byId("setup-form").addEventListener("submit", (event) => {
     event.preventDefault();
@@ -626,5 +643,6 @@ function connectControls() {
     });
   }
   byId("close-rules").addEventListener("click", () => byId("rules").close());
+  closeOnClickOutside(byId("rules"));
   byId("rules").addEventListener("close", resumeNextStep);
 }
