@@ -1,18 +1,104 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-    <script src="./libraries/p5.js"></script>
-    <script src="./libraries/p5.sound.min.js"></script>
-    
-    
-    
-    <link rel="stylesheet" type="text/css" href="style.css">
+<html lang="en">
+  <head>
     <meta charset="utf-8">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flip or Quit</title>
+    <meta name="description" content="A push-your-luck memory card game against the computer.">
+    <script src="./libraries/p5.js"></script>
+    <link rel="stylesheet" type="text/css" href="style.css">
   </head>
   <body>
     <main>
-    </main>
-    <script src="sketch.js"></script>
-  
+      <!-- Title page -->
+      <section id="setup" aria-labelledby="title">
+        <h1 id="title">
+          <span class="sr-only">Flip or Quit</span>
+          <span class="title-art" aria-hidden="true">
+            <span class="title-word"><b>F</b><b>L</b><b>I</b><b>P</b></span>
+            <span class="title-or">or</span>
+            <span class="title-word back"><b>Q</b><b>U</b><b>I</b><b>T</b></span>
+          </span>
+        </h1>
+        <p class="intro">Flip as many cards as you dare. Go over 20 and you lose them all.</p>
 
-</body></html>
+        <form id="setup-form">
+          <fieldset>
+            <legend>How good is the computer's memory?</legend>
+            <label class="level">
+              <input type="radio" name="level" value="easy" checked>
+              <span class="level-text"><strong>Easy</strong> Remembers 50% of the cards flipped</span>
+              <span class="recall" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span>
+            </label>
+            <label class="level">
+              <input type="radio" name="level" value="medium">
+              <span class="level-text"><strong>Medium</strong> Remembers 75% of the cards flipped</span>
+              <span class="recall" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+            </label>
+            <label class="level">
+              <input type="radio" name="level" value="hard">
+              <span class="level-text"><strong>Hard</strong> Remembers every card flipped</span>
+              <span class="recall" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+            </label>
+          </fieldset>
+          <button type="submit" class="primary">Deal the cards</button>
+          <button type="button" id="resume" hidden>Back to your game</button>
+          <button type="button" data-open-rules>How to play</button>
+        </form>
+        <p class="version">Version 1.0.0</p>
+      </section>
+
+      <!-- The table -->
+      <section id="game" aria-labelledby="game-title" hidden>
+        <header>
+          <h1 id="game-title">Flip or Quit</h1>
+          <button type="button" id="new-game">New game</button>
+          <button type="button" data-open-rules>Rules</button>
+        </header>
+
+        <dl id="scores">
+          <div class="score you" id="score-you">
+            <dt>You</dt>
+            <dd><span id="you-count">0</span></dd>
+          </div>
+          <div class="score computer" id="score-computer">
+            <dt>Computer</dt>
+            <dd><span id="computer-count">0</span> <span id="level-name"></span></dd>
+          </div>
+          <div class="score">
+            <dt>On table</dt>
+            <dd><span id="left-count">24</span></dd>
+          </div>
+        </dl>
+
+        <p id="status" role="status"></p>
+
+        <!-- p5.js draws the table here. A real button sits on top of each card,
+             so mouse, touch, keyboard and screen readers all work the same way. -->
+        <div id="board">
+          <div id="card-buttons" role="group" aria-describedby="board-help"></div>
+        </div>
+        <p id="board-help" class="sr-only">Use the arrow keys to move between cards, Enter or Space to flip a card, and Q to quit and keep your cards.</p>
+
+        <button type="button" id="action" class="primary" aria-describedby="status"></button>
+      </section>
+    </main>
+
+    <dialog id="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">How to play</h2>
+      <p>24 cards lie face down. Whoever has collected the most cards when the table is empty wins.</p>
+      <ul>
+        <li><strong>Flip</strong> cards one at a time. Their values add up as you go.</li>
+        <li><strong>Quit</strong> whenever you like to keep every card you flipped this turn.</li>
+        <li><strong>Bust</strong> by going over 20, and the cards go back face down in the same spots. Remember where they are!</li>
+      </ul>
+      <p>Aces are worth 1, number cards their number, Jacks 11, Queens 12 and Kings 13. You flip at least one card each turn. If you hit exactly 20, you keep the cards automatically.</p>
+      <h3>Keyboard</h3>
+      <p>Arrow keys move between cards. Enter or Space flips. Q quits while you are on a card.</p>
+      <button type="button" id="close-rules" class="primary">Got it</button>
+    </dialog>
+
+    <script src="game.js"></script>
+    <script src="sketch.js"></script>
+  </body>
+</html>
